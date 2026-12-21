@@ -22,6 +22,7 @@ const presets={
  B10:['Poppins, timed accent and restrained scale settle','b10_captions.py',3,4.3]
 };
 export function captionProfile(style,ratio) {
+ if(style!=='B2')throw Error('This build supports only B2 · Colorful Hand-Drawn.');
  const portrait=ratio==='9:16', [treatment,source,wide,tall]=presets[style];
  const region=style==='B5'?(portrait?[0,0,1,.41]:[.57,0,1,.41]):style==='B10'?[0,0,1,.26]:
     [0,portrait ? (style==='B6'?.61:.69) : .78,1,1];
