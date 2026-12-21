@@ -11,6 +11,21 @@ import {canonicalJson} from './canonical-json.mjs';
 import {writeRuntime} from './b-simulation.mjs';
 const [command, ...args] = process.argv.slice(2);
 const option = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback;
+
+// This fork intentionally exposes one visual style. Keep legacy implementation
+// files intact, but reject non-B2 selections at the primary CLI boundary.
+function enforceB2Only() {
+  const selected = option('--style');
+  if (selected && selected !== 'B2') throw new Error('This build supports only B2 · Colorful Hand-Drawn. Start a new project with --style B2.');
+  const first = args[0];
+  if (!first || first.startsWith('--') || !fs.existsSync(first)) return;
+  const candidate = path.resolve(first);
+  const projectFile = fs.statSync(candidate).isDirectory() ? path.join(candidate, 'project.json') : candidate;
+  if (path.basename(projectFile) !== 'project.json' || !fs.existsSync(projectFile)) return;
+  const project = json(projectFile);
+  if (project.style && project.style !== 'B2') throw new Error('This B2-only build cannot open a non-B2 project. Preserve the original project and create a new B2 project.');
+}
+enforceB2Only();
 async function main() {
   if (option('--style')==='B6' && !option('--example') && option('--engine')!=='legacy' && ['doctor','init'].includes(command)) {
     const {studio}=await import('./b6-studio.mjs');
@@ -129,7 +144,7 @@ print("ok")`,path.join(ROOT,'scripts')], {encoding: 'utf8'});
       const {initB5} = await import('./character-explainer.mjs');
       const result=initB5(args[0]);writeRuntime(args[0]);console.log(JSON.stringify({...result, next_workflow: workflowHint(style)})); return;
     }
-    if (!STYLES.includes(style)) throw new Error('Choose style B1, B2, B3, B4, B5 or B6');
+    if (!STYLES.includes(style)) throw new Error('This build supports only B2 · Colorful Hand-Drawn');
     const ratio = option('--ratio', '16:9');
     if (!['16:9', '9:16'].includes(ratio)) throw new Error('B1–B4 init requires --ratio 16:9 or 9:16; use separate projects for both native formats');
     const dir = path.resolve(args[0]); if (fs.existsSync(dir)) throw new Error('Project directory already exists; will not overwrite');
