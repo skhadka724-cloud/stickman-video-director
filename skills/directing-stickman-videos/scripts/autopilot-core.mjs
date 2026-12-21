@@ -19,7 +19,7 @@ import {assertB4StoryAsset} from './b4-asset-origin.mjs';
 import {canonicalJson} from './canonical-json.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const STYLES = ['B1', 'B2', 'B3', 'B4'];
+export const STYLES = ['B2'];
 export const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 export const FFPROBE = process.env.FFPROBE || 'ffprobe';
 export const sha = value => crypto.createHash('sha256').update(value).digest('hex');
