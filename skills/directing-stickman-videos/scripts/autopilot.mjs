@@ -10,7 +10,7 @@ import {canonicalJson} from './canonical-json.mjs';
 
 import {writeRuntime} from './b-simulation.mjs';
 const [command, ...args] = process.argv.slice(2);
-const option = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback;
+const option = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : (flag === '--style' ? (fallback ?? 'B2') : fallback);
 
 // This fork intentionally exposes one visual style. Keep legacy implementation
 // files intact, but reject non-B2 selections at the primary CLI boundary.
