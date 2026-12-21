@@ -64,6 +64,7 @@ export function scenery(v) {
 }
 import {studioProfile,b6Mode} from './b6-studio-profile.mjs';
 export function styleCheck({style, ratio, media, output, beats, engine}) {
+  if (style !== 'B2') throw Error('This build supports only B2 · Colorful Hand-Drawn.');
   const studio=style==='B6' && (engine??b6Mode.getStore())!=='legacy';
   const profile=studio?studioProfile(ratio):null;
   const performance=profile?.performance??acting(style);
