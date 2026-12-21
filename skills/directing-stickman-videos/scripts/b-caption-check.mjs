@@ -10,16 +10,7 @@ const need=(condition,message)=>{if(!condition)throw Error(message);};
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const file=f=>({file:fs.realpathSync(f),sha256:hashFile(f)});
 const presets={
- B1:['Rounded handwriting, Chalkboard Regular or Comic Neue Regular, local Hannotate or Hanzipen for Chinese when available, stationary on paper without a box','autopilot-render.mjs',3.95,3],
- B2:['Bold charcoal on a cream rounded card','autopilot-render.mjs',16.094,3],
- B3:['Uppercase white picture lettering with CRT finish','autopilot-render.mjs',3,2.6],
- B4:['Rounded warm body text with a short lift, separate from poster type','autopilot-render.mjs',3,2.59],
- B5:['Instrument Sans, left aligned word builds and red keyword','b5-caption-rig-kit.mjs',3.15,null],
- B6:['Locked heavy white face, dark outline, fixed baseline, hard cuts','b6_caption.py',3,3.1],
- B7:['Native pixel grid with a contrasting offset shadow','b7_pixel_primitives.py',10.4,3],
- B8:['Midas Georgia, warm fill, dark outline and lower shade','b8_scene.py',14.55,3],
- B9:['Static mixed-case pen paths, gray, no box','b9_sketch_kit.py',25.815,7],
- B10:['Poppins, timed accent and restrained scale settle','b10_captions.py',3,4.3]
+ B2:['Bold charcoal on a cream rounded card','autopilot-render.mjs',16.094,3]
 };
 export function captionProfile(style,ratio) {
  if(style!=='B2')throw Error('This build supports only B2 · Colorful Hand-Drawn.');
